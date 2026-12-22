@@ -16,5 +16,5 @@ The Google-glued functions (`buildCalendarPayload`, `isDeclinedByMe`, `serveCach
 - Apps Script: code edits only go live after Deploy > Manage deployments > pencil icon > New version. The `/exec` URL otherwise keeps serving the old code. Deploy > "New deployment" is the wrong path: it mints a second `/exec` URL and leaves the original one on the old code.
 - `?src=cal` returns `middleware_version` (the `MIDDLEWARE_VERSION` constant in the `.gs`). Compare it against the repo copy to check which code a deployment is serving. Bump it on every code change.
 - `?src=cal` adds `data.cache_write_error` (the error text) when the `CacheService` put failed (usually a payload over the 100 KB value limit). The cache then never warms and every poll pays the ~15s live build, so the template shows it as a diagnostic.
-- `?src=cal&debug=1` skips the declined-events filter and adds a `debug_rsvp` object (RSVP status, guests, owner) to every event.
+- `?src=cal&debug=1` skips the declined-events filter and adds a `debug_rsvp` object (RSVP status, guest count, owner) to every event. Keep guest and creator emails out of it: anyone who holds the token can call debug mode.
 - Do not commit a real `CONFIG.token`; keep the placeholder `'YOUR_SECRET_TOKEN'` in the repo copy.

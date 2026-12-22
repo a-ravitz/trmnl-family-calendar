@@ -304,10 +304,9 @@ function describeRsvp(event, calendarId) {
     return {
       my_status: String(event.getMyStatus()),
       owned_by_me: event.isOwnedByMe(),
-      creators: event.getCreators().join(','),
-      guests: event.getGuestList(true).map(function (guest) {
-        return guest.getEmail() + '=' + String(guest.getGuestStatus());
-      }).join(', '),
+      // Guest and creator emails stay out: anyone who holds the token can call
+      // debug mode, and the screens never need them.
+      guest_count: event.getGuestList(true).length,
       filtered_as_declined: isDeclinedByMe(event, calendarId)
     };
   } catch (err) {
